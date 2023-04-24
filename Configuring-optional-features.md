@@ -7,6 +7,7 @@ back here to read about some nice features you may find useful.
 * [[Disabling configuration sections]]
 * [[Changing PID file location]]
 * [[Manual squelch setting]]
+* [[CTCSS]]
 * [[NFM deemphasis]]
 * [[Audio filters in MP3 outputs]]
 * [[Notch filter]]

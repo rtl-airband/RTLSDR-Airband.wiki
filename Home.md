@@ -24,6 +24,7 @@
   * [[Disabling configuration sections]]
   * [[Changing PID file location]]
   * [[Manual squelch setting]]
+  * [[CTCSS]]
   * [[NFM deemphasis]]
   * [[Audio filters in MP3 outputs]]
   * [[Notch filter]]

@@ -6,7 +6,10 @@ shows up as a constant tone during transmission and its pitch encodes a
 particular talkgroup. Notch filter can be used to eliminate that tone from the
 audio.
 
-To enable notch filter, set `notch` channel option to the frequency of the
+NOTE: If `ctcss` is enabled the `notch` filtering is done *after* squelch processing
+so the output audio is filtered withough impacting squelch.
+
+To enable notch filter, set the `notch` channel option to the frequency of the
 interfering tone that you want to cancel out:
 
 ```text

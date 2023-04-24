@@ -113,10 +113,10 @@ channel of interest, RTLSDR-Airband will pick it up (this holds true for any
 strong signal, not only FM stations). Try reducing the receiver gain to a level
 where artifacts disappear and check out if it helps. If the interfering signals
 are really strong, you may find out that it's not possible to eliminate them
-this way, bacause the gain has to be lowered so much, that it's no longer
+this way, because the gain has to be lowered so much, that it's no longer
 possible to receive your desired channel. In this case it might be necessary to
-add an appropriate notch or band-pass filter to get rid of the interference
-before it reaches the receiver.
+add an appropriate notch or band-pass filter in the antenna feed line before the
+SDR to get rid of the interference before it reaches the receiver.
 
 #### Aliasing artifacts at high sampling rates
 

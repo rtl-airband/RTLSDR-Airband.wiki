@@ -50,8 +50,10 @@ devices: ({
     {
       freq = 123.6;
 #     modulation = "am";
+#     ampfactor = 1.0;
 #     afc = 0;
-#     notch = 90.0;
+#     ctcss = 110.9;
+#     notch = 110.9;
 #     notch_q = 10.0;
 #     bandwidth = 8000;
       outputs: ( ... );
@@ -72,11 +74,20 @@ This is a syntax error.
   default) or "nfm". The latter is only available if NFM support has been
   enabled when building the program, otherwise you will get "unknown
   modulation" error on program start.
+* `ampfactor` (float, optional) - amplification factor, ie. the the volume knob
+  for this stream. The default is 1.0, which means default volume (unchanged).
+  Any positive value is allowed. Values between 0.0 and 1.0 cause the stream to
+  be attenuated, while values above 1.0 cause it to be amplified. You can use
+  this feature to change the volume of all outputs from this channel.  NOTE:
+  `ampfactor` can be set on a mixer output as well and will be applied afterward.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0
   (off). When turned on (by putting a positive number here) it will attempt to
   switch to adjacent FFT bin in case when the signal power there is higher than
   in the FFT bin chosen for the configured channel frequency. Most probably you
   won't need this in practice.
+* `ctcss` (float, optional) - enables Continuous Tone-Coded Squelch System (CTCSS)
+  support with a tone at the given frequency (in Hertz). Default: disabled. See
+  [[CTCSS]] for more details.
 * `notch` (float, optional) - enables notch filter and sets it to the given
   frequency (in Hertz). Default: disabled. See [[Notch filter]] for more
   details.

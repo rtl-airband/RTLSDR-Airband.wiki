@@ -34,6 +34,12 @@ devices: ({
 # or
 #     modulations = ( "am", "am", "am", "nfm" );
 #     labels = ( "Radar", "Tower", "Ground", "Emergency services" );
+#     ampfactor = 1.0;
+# or
+#     ampfactor = (1.0, 1.5, 0.75, 1.0);
+#     ctcss = 110.9;
+# or
+#     ctcss = (0, 0, 0, 110.9);
 #     afc = 0;
 #     notch = 100.0;
 #     notch_q = 10.0;
@@ -66,6 +72,16 @@ devices: ({
 * `labels` (list of strings, optional) - assigns textual labels to scanned frequencies.
   Labels are sent as metadata in Icecast outputs. See [[Icecast metadata updates in scan mode]]
   for more details.
+* `ampfactor` (float or list of floats, optional) - amplification factor, ie.
+  the volume knob for this stream. The default is 1.0, which means default 
+  volume (unchanged). Any positive value is allowed. Values between 0.0 and 1.0 
+  cause the stream to be attenuated, while values above 1.0 cause it to be 
+  amplified. You can use this feature to change the volume of all outputs from 
+  this channel.  NOTE: `ampfactor` can be set on a mixer output as well and will 
+  be applied afterward.
+* `ctcss` (float or list of floats, optional) - enables Continuous Tone-Coded Squelch System (CTCSS)
+  support with a tone (or tones) at the given frequency (in Hertz). Default: disabled. See
+  [[CTCSS]] for more details.
 * `afc` (integer, optional) - automatic frequency correction. The default is 0
   (off). When turned on (by putting a positive number here) it will attempt to
   switch to adjacent FFT bin in case when the signal power there is higher than
